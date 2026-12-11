@@ -24,7 +24,6 @@
 22|Carré de cordeiro temperado|84.99|pacote|Suínos, aves e cordeiro
 23|Panceta Duroc Red Pork|64.99|pacote|Suínos, aves e cordeiro
 24|Ribeye Duroc Red Pork|64.99|pacote|Suínos, aves e cordeiro
-25|Espeto de coração GourMeat|54.99|pacote|Suínos, aves e cordeiro
 26|Linguiça toscana apimentada|19.99|kg|Linguiças
 27|Linguiça toscana GourMeat|19.99|pacote|Linguiças
 28|Linguiça bovina de costela Angus|19.99|pacote|Linguiças
@@ -49,4 +48,4 @@
 49|Pimenta|30.00|unidade|Acompanhamentos
 50|Chimichurri|25.00|unidade|Acompanhamentos
 51|Flor de sal Maldon|55.00|unidade|Acompanhamentos
-# fora (em branco no PDF): 31 Bife ancho Wagyu puro 869.99/kg ; 34 Assado de tira Black Takumi Wagyu 259.99/kg
+# fora (escondidos no PDF): 25 Espeto de coração 54.99/pct ; 31 Bife ancho Wagyu puro 869.99/kg ; 34 Assado de tira Black Takumi Wagyu 259.99/kg

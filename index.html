@@ -46,6 +46,11 @@
   .qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);font-size:20px;line-height:1;color:var(--gold2)}
   .qty button.add{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
   .qty span{min-width:44px;text-align:center;font-weight:700;font-size:14px}
+  .grid.big .item{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0;border-color:#4a3a1c}
+  .grid.big .item img{width:100%;height:auto;border-radius:0}
+  .grid.big .item .info{padding:12px 12px 0}
+  .grid.big .item .qty{padding:10px 12px 12px;justify-content:flex-end}
+  h2.esp{color:var(--gold2);font-size:15px}
   .empty{color:var(--muted);text-align:center;padding:30px 0}
 
   .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
@@ -132,6 +137,11 @@ const WHATS = "5511947424833";
    code = código do PDF em português (é o que vai na mensagem pro açougue)
    u: kg (passo 0,5) | pct (pacote) | un (unidade)                         */
 const CHURRAS = [
+ ["Especial","스페셜",[
+  ["E1","Assado de tira Black Takumi Wagyu",249.99,"kg",null,"Marmoreio 6/9 · pack 1,2 a 1,5 kg"],
+  ["E2","Chorizo Angus uruguaio Florentino's Prime",174.99,"kg",null,"Angus Las Piedras · contra filé fatiado"],
+  ["E3","Steak Picanha Wagyu puro · First Steak",169.99,"kg",null,"Pacote 0,6 a 0,9 kg"],
+  ["E4","Prime Steak Wagyu cruzamento",149.99,"kg",null,"Alto marmoreio"]],true],
  ["Bovinos Angus","앵거스 소고기",[
   ["01","Assado de tira Angus",119.99,"kg","assado-de-tira"],
   ["02","Assado de tira FSW Reserva do Criador",179.99,"kg"],
@@ -238,9 +248,9 @@ const T = {
 /* monta catálogo único */
 const ITEMS = {};
 const SECTIONS = {churras:[],fatiados:[]};
-CHURRAS.forEach(([cpt,cko,list])=>{
-  SECTIONS.churras.push({pt:cpt,ko:cko,codes:list.map(r=>{
-    const [code,name,price,u,img]=r; ITEMS[code]={code,pt:name,ko:name,price,u,img,s:false}; return code;})});
+CHURRAS.forEach(([cpt,cko,list,big])=>{
+  SECTIONS.churras.push({pt:cpt,ko:cko,big:!!big,codes:list.map(r=>{
+    const [code,name,price,u,img,nota]=r; ITEMS[code]={code,pt:name,ko:name,price,u,img,s:false,nota,big:!!big}; return code;})});
 });
 FATIADOS.forEach(([cpt,cko,list])=>{
   SECTIONS.fatiados.push({pt:cpt,ko:cko,codes:list.map(r=>{
@@ -271,13 +281,13 @@ function render(){
   SECTIONS[tab].forEach(sec=>{
     const codes=sec.codes.filter(c=>{const it=ITEMS[c]; return !term || norm(it.pt+" "+it.ko+" "+c).includes(term);});
     if(!codes.length) return;
-    html+=`<h2>${sec[lang]}</h2><div class="grid">`;
+    html+=`<h2${sec.big?" class=\"esp\"":""}>${sec.big?"★ ":""}${sec[lang]}</h2><div class="grid${sec.big?" big":""}">`;
     codes.forEach(c=>{
       const it=ITEMS[c], q=cart[c]||0;
       const name = lang==="ko"?it.ko:it.pt;
-      const sub = it.s ? (lang==="ko"? [it.pt, it.nko].filter(Boolean).join(" · ") : it.npt) : "";
+      const sub = it.s ? (lang==="ko"? [it.pt, it.nko].filter(Boolean).join(" · ") : it.npt) : (it.nota||"");
       const unit = it.s ? `${it.w} / ${t.pct}` : (it.u==="kg"?t.kg:t[it.u]);
-      html+=`<div class="item${q?" sel":""}">
+      html+=`<div class="item${q?" sel":""}${it.big?" big":""}">
         <img src="img/p/${c}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/logo.jpg'">
         <div class="info">
           <span class="code${it.s?" s":""}">${it.s?'"'+c.replace("S","S\" "):c}</span>

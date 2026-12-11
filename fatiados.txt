@@ -1,0 +1,21 @@
+# cod|nome|preco|peso|nota|categoria
+S1|Boi fatiado|75.00|900 g|Linha de fatiados|Fatiados orientais
+S2|Chuck bovino fatiado|85.00|900 g|Linha de fatiados|Fatiados orientais
+S3|Cupim fatiado|80.00|900 g|Linha de fatiados|Fatiados orientais
+S4|Costela bovina em tiras|85.00|1 kg|Linha de fatiados|Fatiados orientais
+S5|Brisket fatiado|75.00|900 g|Linha de fatiados|Fatiados orientais
+S6|Brisket Wagyu fatiado|90.00|800 g|Linha de fatiados|Fatiados orientais
+S7|Língua bovina fatiada|50.00|500 g|Linha de fatiados|Fatiados orientais
+S8|Cordeiro fatiado|62.00|500 g|Linha de fatiados|Fatiados orientais
+S9|Porco extrafino|55.00|1 kg|Fatiado fino|Fatiados orientais
+S10|Porco fatiado grosso|55.00|1 kg|Fatiado grosso|Fatiados orientais
+S11|Copa-lombo suíno|48.00|1 kg|Linha de fatiados|Fatiados orientais
+S12|Porco fatiado|55.00|1 kg|Linha de fatiados|Fatiados orientais
+S13|Cowboy Angus fatiado|54.99|500 g|Para chapa · espessura 1 cm|Cortes para chapa
+S14|Barriga Duroc extrafina|40.00|500 g|Para chapa · slice fino|Cortes para chapa
+S15|Costela suína em cubos|49.99|1 kg|Para chapa · corte de 4 cm|Cortes para chapa
+S16|Picanha argentina fatiada|64.99|500 g|Para chapa · espessura 0,5 cm|Cortes para chapa
+S17|Assado de tira Angus sem osso|85.00|1 kg|Para chapa|Cortes para chapa
+S18|Bulgogui fatiado|50.00|500 g|Para chapa|Cortes para chapa
+S19|Yakiniku de shoulder Angus|59.99|500 g|Para chapa · espessura 1,5 cm|Cortes para chapa
+S20|Denver Steak Yakiniku|95.00|500 g|Black Angus · para chapa|Cortes para chapa

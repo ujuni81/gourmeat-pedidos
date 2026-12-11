@@ -1,0 +1,52 @@
+# num|nome|preco|unidade|categoria
+01|Assado de tira Angus|119.99|kg|Bovinos Angus
+02|Assado de tira FSW Reserva do Criador|179.99|kg|Bovinos Angus
+03|Bananinha Angus|89.99|kg|Bovinos Angus
+04|Picanha Argentina Pico/Coto|169.99|kg|Bovinos Angus
+05|Rib steak Cara Preta Angus|114.99|kg|Bovinos Angus
+06|Fraldinha Red Extra Limpa|129.99|kg|Bovinos Angus
+07|Bife ancho Angus|144.99|kg|Bovinos Angus
+08|Cowboy steak Angus|95.00|kg|Bovinos Angus
+09|Entraña Black Angus Cara Preta|179.99|kg|Bovinos Angus
+9B|Entraña Angus 1953|119.99|kg|Bovinos Angus
+10|Hanger steak Cara Branca|99.99|kg|Bovinos Angus
+11|Chorizo argentino|109.99|kg|Bovinos Angus
+12|Flat Iron Cara Preta|139.99|kg|Bovinos Angus
+13|Shoulder steak Angus|119.99|kg|Bovinos Angus
+14|Costela de ripa FSW Reserva do Criador|89.99|kg|Bovinos Angus
+15|Denver steak Angus|189.99|kg|Bovinos Angus
+16|Cowboy steak Bulgogi|60.00|pacote|Bovinos Angus
+17|Bananinha Angus Bulgogi|54.99|pacote|Bovinos Angus
+18|Denver ribs Angus Cara Preta|119.99|kg|Bovinos Angus
+19|Panceta grill 2 cm|55.00|pacote|Suínos, aves e cordeiro
+20|Tulipa temperada|40.00|pacote|Suínos, aves e cordeiro
+21|Sobrecoxa sem osso temperada|40.00|pacote|Suínos, aves e cordeiro
+22|Carré de cordeiro temperado|84.99|pacote|Suínos, aves e cordeiro
+23|Panceta Duroc Red Pork|64.99|pacote|Suínos, aves e cordeiro
+24|Ribeye Duroc Red Pork|64.99|pacote|Suínos, aves e cordeiro
+25|Espeto de coração GourMeat|54.99|pacote|Suínos, aves e cordeiro
+26|Linguiça toscana apimentada|19.99|kg|Linguiças
+27|Linguiça toscana GourMeat|19.99|pacote|Linguiças
+28|Linguiça bovina de costela Angus|19.99|pacote|Linguiças
+29|Linguiça bovina Black Angus|49.99|pacote|Linguiças
+30|Shoulder Wagyu puro|259.99|kg|Wagyu puro
+32|Picanha Wagyu puro|799.99|kg|Wagyu puro
+33|Maminha Wagyu|299.99|kg|Wagyu puro
+35|Entrecôte argentino|199.99|kg|Premium · Edição limitada
+36|Costela do dianteiro sem osso INK W7+|299.99|kg|Premium · Edição limitada
+37|Costela One Ribs Black Angus|110.00|kg|Premium · Edição limitada
+38|Chorizo Steak Vaca Velha|180.00|kg|Premium · Edição limitada
+39|Tomahawk Vaca Velha|210.00|kg|Premium · Edição limitada
+40|Linguiça Texana Barcellos|55.00|unidade|Premium · Edição limitada
+41|Picanha uruguaia Las Piedras|169.99|kg|Uruguaias · Las Piedras
+42|Denver Steak + Cowboy Steak|119.99|kg|Uruguaias · Las Piedras
+43|Assado de tiras dianteiro · 4 ossos|149.99|kg|Uruguaias · Las Piedras
+44|Assado de tiras traseiro · 6 ossos|159.99|kg|Uruguaias · Las Piedras
+45|Entraña uruguaia Las Piedras|179.99|kg|Uruguaias · Las Piedras
+46|Chinchulín argentino|69.99|kg|Miúdos
+47|Molleja uruguaia|109.99|kg|Miúdos
+48|Alho crocante no azeite|40.00|unidade|Acompanhamentos
+49|Pimenta|30.00|unidade|Acompanhamentos
+50|Chimichurri|25.00|unidade|Acompanhamentos
+51|Flor de sal Maldon|55.00|unidade|Acompanhamentos
+# fora (em branco no PDF): 31 Bife ancho Wagyu puro 869.99/kg ; 34 Assado de tira Black Takumi Wagyu 259.99/kg

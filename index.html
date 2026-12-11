@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GourMeat · Faça seu pedido</title>
+<meta name="theme-color" content="#0b0b0b">
+<style>
+  :root{
+    --bg:#0b0b0b; --card:#161514; --line:#2a2724; --text:#f3efe8; --muted:#a39d93;
+    --gold:#d9a94a; --gold2:#f2cf7c; --green:#9ccf63; --danger:#e06b5b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-bottom:110px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  header{text-align:center;padding:22px 0 10px;position:relative}
+  header img{width:150px;height:auto;display:block;margin:0 auto}
+  header p{color:var(--muted);font-size:13px;margin-top:6px}
+  .lang{position:absolute;top:14px;right:0;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{padding:6px 11px;font-size:13px;color:var(--muted)}
+  .lang button.on{background:var(--gold);color:#111;font-weight:700}
+
+  .tabs{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+  .tabs button{flex:1;padding:11px;border:1px solid var(--line);border-radius:12px;font-weight:700;color:var(--muted)}
+  .tabs button.on{border-color:var(--gold);color:var(--gold2);background:#1a160e}
+  .search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:6px}
+  .search::placeholder{color:#6f6a62}
+
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .grid{display:grid;gap:10px}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
+  .item.sel{border-color:var(--gold)}
+  .item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+  .info{flex:1;min-width:0}
+  .code{display:inline-block;font-size:11px;font-weight:800;background:var(--gold);color:#111;border-radius:6px;padding:1px 6px;margin-bottom:3px}
+  .code.s{background:var(--green)}
+  .name{font-weight:650;line-height:1.25}
+  .sub{font-size:12px;color:var(--muted)}
+  .price{color:var(--gold2);font-weight:800;margin-top:3px}
+  .price small{color:var(--muted);font-weight:500}
+  .qty{display:flex;align-items:center;gap:4px;flex:none}
+  .qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);font-size:20px;line-height:1;color:var(--gold2)}
+  .qty button.add{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+  .qty span{min-width:44px;text-align:center;font-weight:700;font-size:14px}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
+  .bar button{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:728px;margin:0 auto;background:var(--gold);color:#111;border-radius:14px;padding:14px 18px;font-weight:800;font-size:16px}
+  .bar button:disabled{background:#2a2724;color:#77716a;cursor:default}
+
+  .sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
+  .sheet.open{display:flex}
+  .panel{background:#121110;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  .panel h3{font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+  .panel h3 button{font-size:24px;color:var(--muted);padding:0 6px}
+  .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .line b{color:var(--gold2);white-space:nowrap}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:12px 0 4px}
+  .note{font-size:12px;color:var(--muted)}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+  input[type=text],textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+  textarea{min-height:64px;resize:vertical}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opts button{flex:1;min-width:90px;padding:11px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-weight:600}
+  .opts button.on{border-color:var(--gold);color:var(--gold2);background:#1a160e}
+  .err{color:var(--danger);font-size:13px;margin-top:10px;min-height:18px}
+  .send{width:100%;margin-top:8px;background:#25d366;color:#08240f;border-radius:14px;padding:15px;font-weight:800;font-size:16px}
+  footer{text-align:center;color:#6f6a62;font-size:12px;padding:30px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="lang"><button data-l="pt" class="on">PT</button><button data-l="ko">한국어</button></div>
+    <img src="img/logo.jpg" alt="GourMeat Carnes Nobres">
+    <p data-t="tagline"></p>
+  </header>
+  <div class="tabs">
+    <button data-tab="churras" class="on" data-t="tabChurras"></button>
+    <button data-tab="fatiados" data-t="tabFatiados"></button>
+  </div>
+  <input class="search" id="q" type="search" autocomplete="off">
+  <main id="list"></main>
+  <footer data-t="footer"></footer>
+</div>
+
+<div class="bar"><button id="openCart" disabled><span id="barCount"></span><span id="barTotal"></span></button></div>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <h3><span data-t="yourOrder"></span><button id="close" aria-label="Fechar">×</button></h3>
+    <div id="lines"></div>
+    <div class="total"><span data-t="estTotal"></span><span id="sumTotal"></span></div>
+    <p class="note" data-t="kgNote"></p>
+
+    <label data-t="fName"></label>
+    <input type="text" id="fName" autocomplete="name">
+
+    <label data-t="fHow"></label>
+    <div class="opts" id="how">
+      <button data-v="ret" data-t="ret"></button>
+      <button data-v="ent" data-t="ent"></button>
+    </div>
+    <div id="addrBox" style="display:none">
+      <label data-t="fAddr"></label>
+      <textarea id="fAddr" autocomplete="street-address"></textarea>
+    </div>
+
+    <label data-t="fPay"></label>
+    <div class="opts" id="pay">
+      <button data-v="pix">Pix</button>
+      <button data-v="card" data-t="card"></button>
+      <button data-v="cash" data-t="cash"></button>
+    </div>
+
+    <label data-t="fObs"></label>
+    <textarea id="fObs"></textarea>
+
+    <div class="err" id="err"></div>
+    <button class="send" id="send" data-t="send"></button>
+  </div>
+</div>
+
+<script>
+const WHATS = "5511947424833";
+
+/* ---- CARDÁPIO (dez/2026) ----
+   code = código do PDF em português (é o que vai na mensagem pro açougue)
+   u: kg (passo 0,5) | pct (pacote) | un (unidade)                         */
+const CHURRAS = [
+ ["Bovinos Angus","앵거스 소고기",[
+  ["01","Assado de tira Angus",119.99,"kg","assado-de-tira"],
+  ["02","Assado de tira FSW Reserva do Criador",179.99,"kg"],
+  ["03","Bananinha Angus",89.99,"kg"],
+  ["04","Picanha Argentina Pico/Coto",169.99,"kg","picanha"],
+  ["05","Rib steak Cara Preta Angus",114.99,"kg"],
+  ["06","Fraldinha Red Extra Limpa",129.99,"kg"],
+  ["07","Bife ancho Angus",144.99,"kg","primesteak"],
+  ["08","Cowboy steak Angus",95.00,"kg"],
+  ["09","Entraña Black Angus Cara Preta",179.99,"kg"],
+  ["9B","Entraña Angus 1953",119.99,"kg"],
+  ["10","Hanger steak Cara Branca",99.99,"kg"],
+  ["11","Chorizo argentino",109.99,"kg","chorizo"],
+  ["12","Flat Iron Cara Preta",139.99,"kg"],
+  ["13","Shoulder steak Angus",119.99,"kg"],
+  ["14","Costela de ripa FSW Reserva do Criador",89.99,"kg"],
+  ["15","Denver steak Angus",189.99,"kg"],
+  ["16","Cowboy steak Bulgogi",60.00,"pct"],
+  ["17","Bananinha Angus Bulgogi",54.99,"pct"],
+  ["18","Denver ribs Angus Cara Preta",119.99,"kg"]]],
+ ["Suínos, aves e cordeiro","돼지·닭·양고기",[
+  ["19","Panceta grill 2 cm",55.00,"pct"],
+  ["20","Tulipa temperada",40.00,"pct"],
+  ["21","Sobrecoxa sem osso temperada",40.00,"pct"],
+  ["22","Carré de cordeiro temperado",84.99,"pct"],
+  ["23","Panceta Duroc Red Pork",64.99,"pct"],
+  ["24","Ribeye Duroc Red Pork",64.99,"pct"],
+  ["25","Espeto de coração GourMeat",54.99,"pct"]]],
+ ["Linguiças","소시지",[
+  ["26","Linguiça toscana apimentada",19.99,"kg"],
+  ["27","Linguiça toscana GourMeat",19.99,"pct"],
+  ["28","Linguiça bovina de costela Angus",19.99,"pct"],
+  ["29","Linguiça bovina Black Angus",49.99,"pct"]]],
+ ["Wagyu puro","와규",[
+  ["30","Shoulder Wagyu puro",259.99,"kg"],
+  ["32","Picanha Wagyu puro",799.99,"kg"],
+  ["33","Maminha Wagyu",299.99,"kg"]]],
+ ["Premium · edição limitada","프리미엄 · 한정",[
+  ["35","Entrecôte argentino",199.99,"kg"],
+  ["36","Costela do dianteiro sem osso INK W7+",299.99,"kg"],
+  ["37","Costela One Ribs Black Angus",110.00,"kg"],
+  ["38","Chorizo Steak Vaca Velha",180.00,"kg"],
+  ["39","Tomahawk Vaca Velha",210.00,"kg"],
+  ["40","Linguiça Texana Barcellos",55.00,"un"]]],
+ ["Uruguaias · Las Piedras","우루과이산 · Las Piedras",[
+  ["41","Picanha uruguaia Las Piedras",169.99,"kg"],
+  ["42","Denver Steak + Cowboy Steak",119.99,"kg"],
+  ["43","Assado de tiras dianteiro · 4 ossos",149.99,"kg"],
+  ["44","Assado de tiras traseiro · 6 ossos",159.99,"kg"],
+  ["45","Entraña uruguaia Las Piedras",179.99,"kg"]]],
+ ["Miúdos","내장 부위",[
+  ["46","Chinchulín argentino",69.99,"kg"],
+  ["47","Molleja uruguaia",109.99,"kg"]]],
+ ["Acompanhamentos","곁들임",[
+  ["48","Alho crocante no azeite",40.00,"un"],
+  ["49","Pimenta",30.00,"un"],
+  ["50","Chimichurri",25.00,"un"],
+  ["51","Flor de sal Maldon",55.00,"un"]]]
+];
+
+/* Fatiados: [código PT, nome PT, nome KO, preço, peso, nota PT, nota KO] */
+const FATIADOS = [
+ ["Fatiados orientais","슬라이스",[
+  ["S1","Boi fatiado","로스구이",75.00,"900 g","Linha de fatiados","소고기 로스"],
+  ["S2","Chuck bovino fatiado","앵거스꽃살",85.00,"900 g","Linha de fatiados","앵거스"],
+  ["S3","Cupim fatiado","꾸삥",80.00,"900 g","Linha de fatiados","마블링 소고기"],
+  ["S4","Costela bovina em tiras","L.A 소갈비",85.00,"1 kg","Linha de fatiados","L.A 갈비"],
+  ["S5","Brisket fatiado","차돌박이",75.00,"900 g","Linha de fatiados",""],
+  ["S6","Brisket Wagyu fatiado","와규 차돌박이",90.00,"800 g","Linha de fatiados","와규"],
+  ["S7","Língua bovina fatiada","소혀(우설)",50.00,"500 g","Linha de fatiados",""],
+  ["S8","Cordeiro fatiado","양고기 슬라이스",62.00,"500 g","Linha de fatiados",""],
+  ["S9","Porco extrafino","대패 삼겹살",55.00,"1 kg","Fatiado fino","얇게"],
+  ["S10","Porco fatiado grosso","굵은 삼겹살",55.00,"1 kg","Fatiado grosso","두껍게"],
+  ["S11","Copa-lombo suíno","돼지 목살",48.00,"1 kg","Linha de fatiados",""],
+  ["S12","Porco fatiado","삼겹살",55.00,"1 kg","Linha de fatiados",""]]],
+ ["Cortes para chapa","철판구이용",[
+  ["S13","Cowboy Angus fatiado","꽃등심 철판구이용 1 cm",54.99,"500 g","Para chapa · espessura 1 cm","앵거스 · 1 cm"],
+  ["S14","Barriga Duroc extrafina","대패 듀록 삼겹살",40.00,"500 g","Para chapa · slice fino","듀록"],
+  ["S15","Costela suína em cubos","특 돼지 갈비 찌개용",49.99,"1 kg","Para chapa · corte de 4 cm","4 cm 큐브"],
+  ["S16","Picanha argentina fatiada","알젠틴 삐깡야 철판구이용",64.99,"500 g","Para chapa · espessura 0,5 cm","0.5 cm"],
+  ["S17","Assado de tira Angus sem osso","뼈없는 앵거스 L.A 갈비",85.00,"1 kg","Para chapa",""],
+  ["S18","Bulgogui fatiado","송아지로스 불고기",50.00,"500 g","Para chapa",""],
+  ["S19","Yakiniku de shoulder Angus","앵거스 부채살",59.99,"500 g","Para chapa · espessura 1,5 cm","1.5 cm"],
+  ["S20","Denver Steak Yakiniku","철판구이용 앵거스 살치살",95.00,"500 g","Black Angus · para chapa","블랙 앵거스"]]]
+];
+
+const T = {
+ pt:{tagline:"Carnes nobres · faça seu pedido pelo WhatsApp",tabChurras:"Churrasco",tabFatiados:"Fatiados e chapa",
+  search:"Buscar corte…",kg:"kg",pct:"pacote",un:"unidade",items:n=>n+(n==1?" item":" itens"),seeOrder:"Ver pedido",
+  yourOrder:"Seu pedido",estTotal:"Total estimado",kgNote:"Itens vendidos por kg têm o valor final confirmado na pesagem.",
+  fName:"Seu nome *",fHow:"Retirada ou entrega? *",ret:"Retirar na loja",ent:"Entrega",fAddr:"Endereço completo *",
+  fPay:"Forma de pagamento *",card:"Cartão",cash:"Dinheiro",fObs:"Observação (opcional)",send:"Enviar pedido pelo WhatsApp",
+  empty:"Nenhum item encontrado.",footer:"Pedidos: (11) 94742-4833 · preços de dezembro/2026, sujeitos a disponibilidade",
+  errName:"Preencha seu nome.",errHow:"Escolha retirada ou entrega.",errAddr:"Informe o endereço de entrega.",errPay:"Escolha a forma de pagamento.",errEmpty:"Seu pedido está vazio."},
+ ko:{tagline:"프리미엄 정육 · 왓츠앱으로 주문하세요",tabChurras:"바비큐",tabFatiados:"슬라이스 · 철판구이",
+  search:"부위 검색…",kg:"kg",pct:"팩",un:"개",items:n=>n+"개 품목",seeOrder:"주문 보기",
+  yourOrder:"주문 내역",estTotal:"예상 합계",kgNote:"kg 단위 상품은 계량 후 최종 금액이 확정됩니다.",
+  fName:"이름 *",fHow:"픽업 또는 배달? *",ret:"매장 픽업",ent:"배달",fAddr:"배달 주소 *",
+  fPay:"결제 방법 *",card:"카드",cash:"현금",fObs:"요청 사항 (선택)",send:"왓츠앱으로 주문 보내기",
+  empty:"검색 결과가 없습니다.",footer:"주문: (11) 94742-4833 · 2026년 12월 가격, 재고에 따라 변동",
+  errName:"이름을 입력하세요.",errHow:"픽업 또는 배달을 선택하세요.",errAddr:"배달 주소를 입력하세요.",errPay:"결제 방법을 선택하세요.",errEmpty:"주문이 비어 있습니다."}
+};
+
+/* monta catálogo único */
+const ITEMS = {};
+const SECTIONS = {churras:[],fatiados:[]};
+CHURRAS.forEach(([cpt,cko,list])=>{
+  SECTIONS.churras.push({pt:cpt,ko:cko,codes:list.map(r=>{
+    const [code,name,price,u,img]=r; ITEMS[code]={code,pt:name,ko:name,price,u,img,s:false}; return code;})});
+});
+FATIADOS.forEach(([cpt,cko,list])=>{
+  SECTIONS.fatiados.push({pt:cpt,ko:cko,codes:list.map(r=>{
+    const [code,pt,ko,price,w,npt,nko]=r; ITEMS[code]={code,pt,ko,price,u:"pct",w,npt,nko,s:true}; return code;})});
+});
+
+let lang = localStorage.getItem("gm_lang")||"pt";
+let tab = "churras";
+let cart = {};
+try{cart=JSON.parse(localStorage.getItem("gm_cart")||"{}")}catch(e){}
+for(const c in cart) if(!ITEMS[c]) delete cart[c];
+const form = {how:null,pay:null};
+
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const step = it => it.u==="kg"?0.5:1;
+const qtyTxt = (it,q) => it.u==="kg" ? q.toLocaleString("pt-BR")+" kg" : q+" "+(q>1?{pct:"pct",un:"un"}[it.u]:{pct:"pct",un:"un"}[it.u]);
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+function render(){
+  const t=T[lang];
+  document.documentElement.lang = lang==="ko"?"ko":"pt-BR";
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t]; if(typeof v==="string") el.textContent=v;});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  const q=document.getElementById("q"); q.placeholder=t.search;
+  const term=norm(q.value.trim());
+  let html="";
+  SECTIONS[tab].forEach(sec=>{
+    const codes=sec.codes.filter(c=>{const it=ITEMS[c]; return !term || norm(it.pt+" "+it.ko+" "+c).includes(term);});
+    if(!codes.length) return;
+    html+=`<h2>${sec[lang]}</h2><div class="grid">`;
+    codes.forEach(c=>{
+      const it=ITEMS[c], q=cart[c]||0;
+      const name = lang==="ko"?it.ko:it.pt;
+      const sub = it.s ? (lang==="ko"? [it.pt, it.nko].filter(Boolean).join(" · ") : it.npt) : "";
+      const unit = it.s ? `${it.w} / ${t.pct}` : (it.u==="kg"?t.kg:t[it.u]);
+      html+=`<div class="item${q?" sel":""}">
+        ${it.img?`<img src="img/${it.img}.jpg" alt="" loading="lazy">`:""}
+        <div class="info">
+          <span class="code${it.s?" s":""}">${it.s?'"'+c.replace("S","S\" "):c}</span>
+          <div class="name">${name}</div>
+          ${sub?`<div class="sub">${sub}</div>`:""}
+          <div class="price">${brl(it.price)} <small>/ ${unit}</small></div>
+        </div>
+        <div class="qty">${q?`<button data-m="${c}" aria-label="menos">−</button><span>${qtyTxt(it,q)}</span>`:""}<button class="${q?"":"add"}" data-p="${c}" aria-label="mais">+</button></div>
+      </div>`;
+    });
+    html+="</div>";
+  });
+  document.getElementById("list").innerHTML = html || `<p class="empty">${t.empty}</p>`;
+  renderBar(); renderCart();
+}
+
+function totals(){
+  let n=0,sum=0; for(const c in cart){n++; sum+=ITEMS[c].price*cart[c];} return {n,sum};
+}
+function renderBar(){
+  const t=T[lang], {n,sum}=totals(), b=document.getElementById("openCart");
+  b.disabled=!n;
+  document.getElementById("barCount").textContent = n ? t.seeOrder+" · "+t.items(n) : t.items(0);
+  document.getElementById("barTotal").textContent = n ? brl(sum) : "";
+}
+function renderCart(){
+  const {sum}=totals(); let h="";
+  for(const c in cart){const it=ITEMS[c];
+    h+=`<div class="line"><span>${cart[c]&&qtyTxt(it,cart[c])} · ${lang==="ko"?it.ko:it.pt} <span class="note">(${c})</span></span><b>${brl(it.price*cart[c])}</b></div>`;}
+  document.getElementById("lines").innerHTML=h;
+  document.getElementById("sumTotal").textContent=brl(sum);
+  document.querySelectorAll("#how button").forEach(b=>b.classList.toggle("on",b.dataset.v===form.how));
+  document.querySelectorAll("#pay button").forEach(b=>b.classList.toggle("on",b.dataset.v===form.pay));
+  document.getElementById("addrBox").style.display = form.how==="ent"?"block":"none";
+}
+function save(){localStorage.setItem("gm_cart",JSON.stringify(cart));}
+
+document.getElementById("list").addEventListener("click",e=>{
+  const p=e.target.closest("[data-p]"), m=e.target.closest("[data-m]");
+  if(p){const c=p.dataset.p; cart[c]=Math.round(((cart[c]||0)+step(ITEMS[c]))*10)/10;}
+  else if(m){const c=m.dataset.m; const v=Math.round((cart[c]-step(ITEMS[c]))*10)/10; if(v>0) cart[c]=v; else delete cart[c];}
+  else return;
+  save(); render();
+});
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab; document.getElementById("q").value=""; render(); window.scrollTo({top:document.querySelector(".tabs").offsetTop});});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l; localStorage.setItem("gm_lang",lang); render();});
+document.getElementById("q").oninput=render;
+const sheet=document.getElementById("sheet");
+document.getElementById("openCart").onclick=()=>{renderCart(); document.getElementById("err").textContent=""; sheet.classList.add("open");};
+document.getElementById("close").onclick=()=>sheet.classList.remove("open");
+sheet.onclick=e=>{if(e.target===sheet) sheet.classList.remove("open");};
+document.getElementById("how").onclick=e=>{const b=e.target.closest("button"); if(b){form.how=b.dataset.v; renderCart();}};
+document.getElementById("pay").onclick=e=>{const b=e.target.closest("button"); if(b){form.pay=b.dataset.v; renderCart();}};
+
+document.getElementById("send").onclick=()=>{
+  const t=T[lang], err=document.getElementById("err");
+  const name=document.getElementById("fName").value.trim();
+  const addr=document.getElementById("fAddr").value.trim();
+  const obs=document.getElementById("fObs").value.trim();
+  const {n,sum}=totals();
+  if(!n) return err.textContent=t.errEmpty;
+  if(!name) return err.textContent=t.errName;
+  if(!form.how) return err.textContent=t.errHow;
+  if(form.how==="ent" && !addr) return err.textContent=t.errAddr;
+  if(!form.pay) return err.textContent=t.errPay;
+  err.textContent="";
+  /* a mensagem vai SEMPRE em português, com o código do cardápio em português */
+  let hasKg=false, lines=[];
+  for(const c in cart){const it=ITEMS[c]; if(it.u==="kg") hasKg=true;
+    lines.push(`• ${qtyTxt(it,cart[c])} — ${c} ${it.pt}${it.s?" ("+it.w+")":""} — ${brl(it.price*cart[c])}`);}
+  const msg=[
+    "*NOVO PEDIDO · GourMeat*","",
+    ...lines,"",
+    `*Total estimado: ${brl(sum)}*`+(hasKg?" (itens por kg: valor final na pesagem)":""),"",
+    `Nome: ${name}`,
+    form.how==="ent" ? `Entrega: ${addr}` : "Retirada na loja",
+    `Pagamento: ${{pix:"Pix",card:"Cartão",cash:"Dinheiro"}[form.pay]}`,
+    obs?`Obs.: ${obs}`:"",
+    lang==="ko"?"(cliente pediu pela versão em coreano)":""
+  ].filter((l,i,a)=>!(l==="" && a[i-1]==="")).join("\n").trim();
+  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank");
+};
+
+render();
+</script>
+</body>
+</html>

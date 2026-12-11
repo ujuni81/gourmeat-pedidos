@@ -62,7 +62,12 @@
   .panel{background:#121110;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
   .panel h3{font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
   .panel h3 button{font-size:24px;color:var(--muted);padding:0 6px}
-  .line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .line{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .ln{display:flex;justify-content:space-between;gap:10px}
+  .lq{display:flex;align-items:center;gap:6px;margin-top:6px}
+  .lq button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);font-size:20px;line-height:1;color:var(--gold2)}
+  .lq span{min-width:56px;text-align:center;font-weight:700}
+  .lq .rm{width:auto;margin-left:auto;padding:0 12px;font-size:13px;color:var(--danger);border-color:#5a2a24}
   .line b{color:var(--gold2);white-space:nowrap}
   .total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:12px 0 4px}
   .note{font-size:12px;color:var(--muted)}
@@ -230,14 +235,14 @@ const FATIADOS = [
 
 const T = {
  pt:{tagline:"Carnes nobres · faça seu pedido pelo WhatsApp",tabChurras:"Churrasco",tabFatiados:"Fatiados e chapa",
-  search:"Buscar corte…",kg:"kg",pct:"pacote",un:"unidade",items:n=>n+(n==1?" item":" itens"),seeOrder:"Ver pedido",
+  search:"Buscar corte…",remove:"Tirar",kg:"kg",pct:"pacote",un:"unidade",items:n=>n+(n==1?" item":" itens"),seeOrder:"Ver pedido",
   yourOrder:"Seu pedido",estTotal:"Total estimado",kgNote:"Itens vendidos por kg têm o valor final confirmado na pesagem.",
   fName:"Seu nome *",fHow:"Retirada ou entrega? *",ret:"Retirar na loja",ent:"Entrega",fAddr:"Endereço completo *",
   fPay:"Forma de pagamento *",card:"Cartão",cash:"Dinheiro",fObs:"Observação (opcional)",send:"Enviar pedido pelo WhatsApp",
   empty:"Nenhum item encontrado.",footer:"Pedidos: (11) 94742-4833 · preços de dezembro/2026, sujeitos a disponibilidade",
   errName:"Preencha seu nome.",errHow:"Escolha retirada ou entrega.",errAddr:"Informe o endereço de entrega.",errPay:"Escolha a forma de pagamento.",errEmpty:"Seu pedido está vazio."},
  ko:{tagline:"프리미엄 정육 · 왓츠앱으로 주문하세요",tabChurras:"바비큐",tabFatiados:"슬라이스 · 철판구이",
-  search:"부위 검색…",kg:"kg",pct:"팩",un:"개",items:n=>n+"개 품목",seeOrder:"주문 보기",
+  search:"부위 검색…",remove:"삭제",kg:"kg",pct:"팩",un:"개",items:n=>n+"개 품목",seeOrder:"주문 보기",
   yourOrder:"주문 내역",estTotal:"예상 합계",kgNote:"kg 단위 상품은 계량 후 최종 금액이 확정됩니다.",
   fName:"이름 *",fHow:"픽업 또는 배달? *",ret:"매장 픽업",ent:"배달",fAddr:"배달 주소 *",
   fPay:"결제 방법 *",card:"카드",cash:"현금",fObs:"요청 사항 (선택)",send:"왓츠앱으로 주문 보내기",
@@ -265,7 +270,7 @@ for(const c in cart) if(!ITEMS[c]) delete cart[c];
 const form = {how:null,pay:null};
 
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const step = it => it.u==="kg"?0.5:1;
+const step = it => 1; /* kg de 1 em 1 */
 const qtyTxt = (it,q) => it.u==="kg" ? q.toLocaleString("pt-BR")+" kg" : q+" "+(q>1?{pct:"pct",un:"un"}[it.u]:{pct:"pct",un:"un"}[it.u]);
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 
@@ -316,7 +321,7 @@ function renderBar(){
 function renderCart(){
   const {sum}=totals(); let h="";
   for(const c in cart){const it=ITEMS[c];
-    h+=`<div class="line"><span>${cart[c]&&qtyTxt(it,cart[c])} · ${lang==="ko"?it.ko:it.pt} <span class="note">(${c})</span></span><b>${brl(it.price*cart[c])}</b></div>`;}
+    h+=`<div class="line"><div class="ln"><span>${lang==="ko"?it.ko:it.pt} <span class="note">(${c})</span></span><b>${brl(it.price*cart[c])}</b></div><div class="lq"><button data-cm="${c}" aria-label="menos">−</button><span>${qtyTxt(it,cart[c])}</span><button data-cp="${c}" aria-label="mais">+</button><button class="rm" data-cr="${c}">${T[lang].remove}</button></div></div>`;}
   document.getElementById("lines").innerHTML=h;
   document.getElementById("sumTotal").textContent=brl(sum);
   document.querySelectorAll("#how button").forEach(b=>b.classList.toggle("on",b.dataset.v===form.how));
@@ -337,6 +342,15 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.datas
 document.getElementById("q").oninput=render;
 const sheet=document.getElementById("sheet");
 document.getElementById("openCart").onclick=()=>{renderCart(); document.getElementById("err").textContent=""; sheet.classList.add("open");};
+document.getElementById("lines").addEventListener("click",e=>{
+  const b=e.target.closest("[data-cp],[data-cm],[data-cr]"); if(!b) return;
+  const c=b.dataset.cp||b.dataset.cm||b.dataset.cr, it=ITEMS[c];
+  if(b.dataset.cp) cart[c]=Math.round((cart[c]+step(it))*10)/10;
+  else if(b.dataset.cm){const v=Math.round((cart[c]-step(it))*10)/10; if(v>0) cart[c]=v; else delete cart[c];}
+  else delete cart[c];
+  save(); render();
+  if(!Object.keys(cart).length) sheet.classList.remove("open");
+});
 document.getElementById("close").onclick=()=>sheet.classList.remove("open");
 sheet.onclick=e=>{if(e.target===sheet) sheet.classList.remove("open");};
 document.getElementById("how").onclick=e=>{const b=e.target.closest("button"); if(b){form.how=b.dataset.v; renderCart();}};

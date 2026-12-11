@@ -34,7 +34,7 @@
   @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
   .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
   .item.sel{border-color:var(--gold)}
-  .item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+  .item img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none}
   .info{flex:1;min-width:0}
   .code{display:inline-block;font-size:11px;font-weight:800;background:var(--gold);color:#111;border-radius:6px;padding:1px 6px;margin-bottom:3px}
   .code.s{background:var(--green)}
@@ -278,7 +278,7 @@ function render(){
       const sub = it.s ? (lang==="ko"? [it.pt, it.nko].filter(Boolean).join(" · ") : it.npt) : "";
       const unit = it.s ? `${it.w} / ${t.pct}` : (it.u==="kg"?t.kg:t[it.u]);
       html+=`<div class="item${q?" sel":""}">
-        ${it.img?`<img src="img/${it.img}.jpg" alt="" loading="lazy">`:""}
+        <img src="img/p/${c}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='img/logo.jpg'">
         <div class="info">
           <span class="code${it.s?" s":""}">${it.s?'"'+c.replace("S","S\" "):c}</span>
           <div class="name">${name}</div>

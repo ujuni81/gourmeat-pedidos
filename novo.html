@@ -32,7 +32,13 @@
   .search input{border:0;background:none;outline:none;font:inherit;color:var(--text);width:100%}
   .search input::placeholder{color:#b2a999}
 
-  .hero{margin:18px 0 6px;background:var(--card);border-radius:28px;padding:12px;box-shadow:var(--sh)}
+  .hero{margin:18px 0 6px;background:var(--card);border-radius:28px;padding:12px;box-shadow:var(--sh);position:sticky;top:8px;z-index:6}
+  .hero .pic{transition:height .3s ease}
+  .hero.mini{padding:8px;border-radius:22px;box-shadow:0 10px 24px rgba(43,38,32,.18)}
+  .hero.mini .pic{height:150px;border-radius:16px}
+  .hero.mini .row{padding:8px 4px 0}
+  .hero.mini h2{font-size:17px}
+  .hero.mini .meta.sub{display:none}
   .hero .pic{position:relative;border-radius:20px;overflow:hidden;height:250px;background:#e9e1d3}
   .hero .pic .bgblur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.85);transform:scale(1.1)}
   .hero .pic img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
@@ -329,7 +335,7 @@ function renderHero(anim){
       <div class="info">
         <h2>${nameOf(it)}</h2>
         <div class="meta"><span class="tag">${hero}</span><b>${brl(it.price)}</b><span>/ ${unitOf(it)}</span></div>
-        ${subOf(it)?`<div class="meta">${subOf(it)}</div>`:""}
+        ${subOf(it)?`<div class="meta sub">${subOf(it)}</div>`:""}
       </div>
       ${cart[hero]?stepper(hero):`<button class="roundbtn" data-p="${hero}" aria-label="adicionar">+</button>`}
     </div>`;
@@ -394,7 +400,7 @@ document.addEventListener("click",e=>{
   const k=e.target.closest("[data-cat]");
   if(k){ cat=+k.dataset.cat; $("q").value=""; render(); return; }
   const h=e.target.closest("[data-h]");
-  if(h){ hero=h.dataset.h; render(); renderHero(true); window.scrollTo({top:$("hero").offsetTop-12,behavior:"smooth"}); }
+  if(h){ hero=h.dataset.h; render(); renderHero(true); }
 });
 $("lines").addEventListener("click",e=>{
   const b=e.target.closest("[data-cp],[data-cm],[data-cr]"); if(!b) return;
@@ -441,6 +447,13 @@ $("send").onclick=()=>{
   window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank");
 };
 
+/* foto grande acompanha a rolagem: encolhe quando desce, volta ao topo */
+let mini=false;
+addEventListener("scroll",()=>{
+  const y=scrollY;
+  if(!mini && y>320){mini=true; $("hero").classList.add("mini");}
+  else if(mini && y<40){mini=false; $("hero").classList.remove("mini");}
+},{passive:true});
 render();
 </script>
 </body>
